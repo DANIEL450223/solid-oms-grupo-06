@@ -1,11 +1,16 @@
 public class DiscountCalculator {
+
+    private final DiscountPolicies policies =
+        new DiscountPolicies();
+
     public long finalAmount(Order order) {
-        int percentage = 0;
-        if (order.getCustomerType().equals("REGULAR")) {
-            percentage = 5;
-        } else if (order.getCustomerType().equals("PREMIUM")) {
-            percentage = 10;
-        }
-        return order.getTotalCents() - order.getTotalCents() * percentage / 100;
+
+        DiscountPolicy policy =
+            policies.getPolicy(order.getCustomerType());
+
+        int percentage = policy.getPercentage();
+
+        return order.getTotalCents()
+            - order.getTotalCents() * percentage / 100;
     }
 }
