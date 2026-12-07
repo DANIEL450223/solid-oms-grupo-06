@@ -10,6 +10,7 @@ public class DiscountPolicies {
         policies.put("REGULAR", new RegularDiscount());
         policies.put("PREMIUM", new PremiumDiscount());
         policies.put("OTHER", new NoDiscount());
+        policies.put("VIP", new VipDiscount());
     }
 
     public DiscountPolicy getPolicy(String customerType) {
