@@ -1,6 +1,6 @@
 public class OrderNotifier {
 
-    private final NotificationService notifications =
+    private final EmailNotificationService notifications =
         new EmailNotification();
 
     public void sendNotification(Order order) {
