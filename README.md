@@ -5,8 +5,8 @@
 
 - Grupo:
 - Integrantes:
-  - 
-  - 
+  - Daniel Encalada
+  - Jorge Ramos
   - Mayra Vargas
   - 
 
