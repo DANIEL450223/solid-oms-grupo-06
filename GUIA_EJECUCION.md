@@ -104,6 +104,58 @@ También se imprimen las facturas y notificaciones correspondientes a los pedido
 
 **Importante:** las pruebas de regresión verifican el comportamiento funcional cubierto por las comprobaciones, no certifican el cumplimiento de SOLID. La calidad del diseño se evalúa mediante revisión del código y justificación técnica.
 
+### 4.1. Pruebas adicionales de OCP
+
+Para verificar las políticas de descuento, se incorporó la clase `DiscountPolicyTest`, que comprueba los tipos de clientes REGULAR, PREMIUM, OTHER y VIP.
+
+Compilación:
+
+```
+javac -cp out -d out -sourcepath src test/DiscountPolicyTest.java
+```
+
+Ejecución:
+
+```
+java -cp out DiscountPolicyTest
+```
+
+Resultados esperados:
+
+```
+PASS: REGULAR = 9500 cents
+PASS: PREMIUM = 9000 cents
+PASS: OTHER = 10000 cents
+PASS: VIP = 8000 cents
+```
+
+Las ocho pruebas originales se mantienen sin modificaciones. Las comprobaciones adicionales permiten verificar la incorporación de la política VIP y la conservación del comportamiento de las políticas existentes.
+
+### Pruebas adicionales de LSP
+
+Se incorporó la clase `PaymentContractTest` para verificar que las modalidades de pago inmediato y diferido cumplan el contrato de comportamiento definido en `Payment`.
+
+**Compilación:**
+
+```sh
+javac -cp out -d out -sourcepath src test/PaymentContractTest.java
+```
+
+**Ejecución:**
+
+```sh
+java -cp out PaymentContractTest
+```
+
+**Resultados esperados:**
+
+- CreditCardPayment: pedido de 10000 centavos, cobro inmediato de 10000 centavos.
+- DeferredPayment: pedido de 10000 centavos, cobro inmediato de 0 centavos.
+
+Ambos pedidos deben almacenarse correctamente y generar sus respectivas facturas y notificaciones.
+
+Las ocho pruebas originales y las comprobaciones adicionales de OCP se mantienen sin modificaciones.
+
 ## 5. Configuración inicial de Git y GitHub
 
 Realiza esta configuración una sola vez, cuando el docente haya conformado los equipos y antes de comenzar SRP. El código original debe estar sin refactorizaciones y las ocho pruebas iniciales deben ser exitosas. Cada equipo utilizará un único repositorio durante las tres sesiones.
