@@ -18,6 +18,18 @@ public class OrderManagementTest {
         check("Stored regular order", service.findOrder("T1") == regular);
         check("Stored deferred order", service.findOrder("T2") == premium);
         check("Unknown order", service.findOrder("missing") == null);
+
+        // Descuento VIP del 20% (10000 centavos -> 8000 centavos)
+        Order vip = new Order("T4", 10000, "VIP");
+        check("VIP 20% discount", calculator.finalAmount(vip) == 8000);
+
+        // Repositorio alternativo (guardar, recuperar y devolver null si no existe)
+        OrderService altRepoService = new OrderService(new AlternativeOrderRepository());
+        Order altOrder = new Order("T5", 10000, "VIP");
+        check("Alternative repository payment", altRepoService.processOrder(altOrder, new CreditCardPayment()) == 8000);
+        check("Alternative repository stored order", altRepoService.findOrder("T5") == altOrder);
+        check("Alternative repository unknown order", altRepoService.findOrder("missing-alt") == null);
+
         System.out.println("Passed: " + passed);
     }
 }

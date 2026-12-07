@@ -7,7 +7,7 @@
 - Integrantes:
   - 
   - 
-  - 
+  - Mayra Vargas
   - 
 
 ## 2. Objetivo
@@ -66,10 +66,7 @@ Las ocho pruebas originales se mantienen sin modificaciones. Las comprobaciones 
 
 ## 5. Conclusión grupal
 
-Explica brevemente cuál fue la mejora de diseño más significativa
-del proyecto y por qué.
-
-Máximo 100 palabras.
+La mejora de diseño más significativa fue desacoplar las dependencias concretas y separar responsabilidades mediante abstracciones como OrderRepository y EmailNotificationService, junto con la inyección por constructor y las políticas de descuento extensibles. Esto permitió añadir el descuento VIP del 20 % y sustituir el repositorio por AlternativeOrderRepository sin modificar la lógica central de OrderService ni romper las pruebas existentes. Al aislar cada componente en su propia responsabilidad o contrato, el sistema resulta más sencillo de probar, ampliar y mantener sin introducir regresiones en el flujo de procesamiento de pedidos.
 
 ## 6. Instrucciones de ejecución
 
