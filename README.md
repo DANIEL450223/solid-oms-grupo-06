@@ -3,7 +3,7 @@
 
 ## 1. Información del equipo
 
-- Grupo:
+- Grupo:06
 - Integrantes:
   - Daniel Encalada
   - Jorge Ramos
@@ -23,19 +23,19 @@ comportamiento funcional.
 | SRP | OrderService manejaba el procesamiento de pedidos, la generación de facturas y las notificaciones. | Se separaron las responsabilidades de facturación y notificación en las clases InvoiceGenerator y OrderNotifier. | Facilita el mantenimiento y permite modificar las facturas y notificaciones sin afectar el procesamiento de pedidos. |
 | OCP | DiscountCalculator utilizaba condicionales para determinar el descuento según el tipo de cliente. Cada nuevo descuento requería modificar la clase. | Se creó la interfaz DiscountPolicy, políticas independientes de descuento y un registro mediante Map. Se incorporó VIP con un descuento del 20 % sin modificar DiscountCalculator. | Facilita la incorporación de nuevas políticas, reduce el riesgo de regresiones y mantiene estable la lógica de cálculo. |
 | LSP | DeferredPayment incumplía el contrato de Payment, que garantizaba el cobro completo inmediato. OrderService utilizaba instanceof para tratar el pago diferido de forma especial. | Se definió un contrato común que devuelve el importe cobrado inmediatamente, permitiendo el cobro total o diferido. Se eliminó instanceof y se incorporaron pruebas de sustitución. | Permite utilizar ambas modalidades mediante la misma abstracción, evita tratamientos especiales y conserva las reglas de negocio. |
-| ISP       |                        |                       |                    |
-| DIP       |                        |                       |                    |
+| ISP | NotificationService obligaba a las implementaciones a declarar métodos que no utilizaban (como envío por SMS o push), arrojando excepciones no soportadas. | Se segregó la interfaz específica EmailNotificationService y EmailNotification implementó únicamente el envío por correo, conectada desde OrderNotifier. | Evita dependencias de métodos innecesarios y mantiene implementaciones limpias y coherentes con su canal real. |
+| DIP | OrderService dependía directamente de la implementación concreta MemoryOrderRepository instanciada en su interior, dificultando sustituir el almacenamiento. | Se introdujo la interfaz OrderRepository, se inyectó por constructor en OrderService (manteniendo el constructor por defecto) y se creó AlternativeOrderRepository. | Desacopla la lógica de negocio del almacenamiento concreto y permite intercambiar repositorios sin alterar OrderService. |
 
 ## 4. Verificación funcional
 
 | Comprobación | Resultado (PASS / FAIL) |
 |--------------|-------------------------|
-| Compilación y ejecución | |
-| Ocho pruebas de regresión originales | |
-| Descuento VIP del 20 % | |
-| Pago inmediato y diferido | |
-| Generación de facturas y notificaciones | |
-| Funcionamiento con un repositorio alternativo | |
+| Compilación y ejecución | PASS |
+| Ocho pruebas de regresión originales | PASS |
+| Descuento VIP del 20 % | PASS |
+| Pago inmediato y diferido | PASS |
+| Generación de facturas y notificaciones | PASS |
+| Funcionamiento con un repositorio alternativo | PASS |
 
 ### 4.1. Pruebas adicionales de OCP
 
